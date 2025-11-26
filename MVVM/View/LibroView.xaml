@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FavouriteBooks.MVVM.View.LibroView"
+             Title="LibroView"
+             BackgroundColor="Gray">
+
+    <StackLayout BackgroundColor="White" Margin="20,20,20,20">
+
+        <Image 
+            Source="gaxoleyendo.png"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            HeightRequest="200"
+            WidthRequest="200"/>
+
+        <Label 
+            Text="Progreso de tus libros"
+            VerticalOptions="End" 
+            HorizontalOptions="Start"
+            FontSize="Title"
+            TextColor="Black"
+            Margin="20, 20, 0, 20"/>
+
+        <ScrollView>
+            <CollectionView ItemsSource="{Binding Libros}" Margin="20, 0, 0, 0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout>
+                            <Label 
+                                Text="{Binding Titulo}" 
+                                FontSize="15" 
+                                TextColor="Black"/>
+                            <Label 
+                                Text="{Binding Autor}" 
+                                FontSize="12" 
+                                TextColor="DarkGray"/>
+                            <ProgressBar 
+                                Progress="{Binding Progreso}" 
+                                ProgressColor="Green"       
+                                HeightRequest="10" 
+                                WidthRequest="50"
+                                HorizontalOptions="Start"
+                                Margin="0,5,0,15"/>
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <Button HorizontalOptions="End" VerticalOptions="Start" Margin="0,0,20,20" WidthRequest="100" Text="Siguiente"/>
+    </StackLayout>
+</ContentPage>
