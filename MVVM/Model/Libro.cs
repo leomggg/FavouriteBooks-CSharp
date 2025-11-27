@@ -1,6 +1,6 @@
 ﻿namespace FavouriteBooks.MVVM.Model
 {
-    class Libro
+    public class Libro
     {
         public string Titulo { get; set; }
         public string Autor { get; set; }
@@ -9,11 +9,12 @@
         
         public double Progreso
         {
-            get
-            {
-                if (PaginasTotal == 0) return 0;
-                return (double)PaginasLeidas / PaginasTotal * 100;
-            }
+            get => PaginasTotal > 0 ? (double)PaginasLeidas / PaginasTotal : 0;
+        }
+
+        public string PorcentajeLeido
+        {
+            get => ((double)Progreso * 100).ToString() + "%";
         }
     }
 }

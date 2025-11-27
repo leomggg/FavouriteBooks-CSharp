@@ -11,7 +11,7 @@ namespace FavouriteBooks
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new LibroView());
+            return new Window(new NavigationPage(new LibroView()));
         }
     }
 }

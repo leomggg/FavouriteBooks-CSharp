@@ -11,4 +11,9 @@ public partial class LibroView : ContentPage
         instancia = new LibroViewModel();
         BindingContext = instancia;
     }
+
+    public void NextPag(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new DetallesView(instancia));
+    }
 }

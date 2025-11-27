@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FavouriteBooks.MVVM.View.DetallesView"
+             Title="DetallesView"
+             BackgroundColor="Gray">
+
+    <StackLayout BackgroundColor="White" Margin="20,20,20,20">
+
+        <Label Text="Buscar Libro" FontSize="Title" TextColor="Black" Margin="20, 20, 0, 20" HorizontalOptions="Center"/>
+
+
+        <Entry x:Name="textoBuscar" Placeholder="Escribe aquí el nombre del libro a buscar..." TextChanged="Buscar" Margin="20,0,20,0" TextColor="Gray"/>
+        <Label x:Name="textoLibroBuscado"/> <!--label del libro buscado-->
+        
+        <StackLayout Margin="20,20,0,0">
+            <Label Text="Título:" FontSize="Subtitle" TextColor="Black"/>
+            <Entry Text="{Binding LibroBuscado.Titulo}" />
+
+            <Label Text="Autor:" FontSize="Subtitle" TextColor="Black"/>
+            <Entry Text="{Binding LibroBuscado.Autor}" />
+
+            <Label Text="Número de páginas total:" FontSize="Subtitle" TextColor="Black"/>
+            <Entry Text="{Binding LibroBuscado.sPaginasTotal}" />
+
+            <Label Text="Número de páginas leídas:" FontSize="Subtitle" TextColor="Black"/>
+            <Entry Text="{Binding LibroBuscado.PaginasLeidas}" />
+
+            <!--//barra de porcentaje-->
+
+            <!--//boton actualizar/guardar-->
+        </StackLayout>
+        
+    </StackLayout>
+</ContentPage>

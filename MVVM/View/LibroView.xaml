@@ -12,15 +12,16 @@
             VerticalOptions="Center" 
             HorizontalOptions="Center" 
             HeightRequest="200"
-            WidthRequest="200"/>
+            WidthRequest="200"
+            Margin="0,-20,0,0"/>
 
         <Label 
             Text="Progreso de tus libros"
             VerticalOptions="End" 
-            HorizontalOptions="Start"
+            HorizontalOptions="Center"
             FontSize="Title"
             TextColor="Black"
-            Margin="20, 20, 0, 20"/>
+            Margin="20, -35, 0, 20"/>
 
         <ScrollView>
             <CollectionView ItemsSource="{Binding Libros}" Margin="20, 0, 0, 0">
@@ -35,11 +36,15 @@
                                 Text="{Binding Autor}" 
                                 FontSize="12" 
                                 TextColor="DarkGray"/>
+                            <Label 
+                                Text="{Binding PorcentajeLeido}" 
+                                FontSize="11" 
+                                TextColor="Black"/>
                             <ProgressBar 
                                 Progress="{Binding Progreso}" 
                                 ProgressColor="Green"       
                                 HeightRequest="10" 
-                                WidthRequest="50"
+                                WidthRequest="500"
                                 HorizontalOptions="Start"
                                 Margin="0,5,0,15"/>
                         </StackLayout>
@@ -47,7 +52,8 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
         </ScrollView>
+        
+        <Button HorizontalOptions="End" VerticalOptions="Start" Margin="0,-50,20,20" WidthRequest="100" Text="Siguiente" Clicked="NextPag"/>
 
-        <Button HorizontalOptions="End" VerticalOptions="Start" Margin="0,0,20,20" WidthRequest="100" Text="Siguiente"/>
     </StackLayout>
 </ContentPage>
